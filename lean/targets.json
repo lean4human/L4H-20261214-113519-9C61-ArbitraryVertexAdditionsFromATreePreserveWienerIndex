@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-113519-9C61-ArbitraryVertexAdditionsFromATreePreserveWienerIndex",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "9aa738f3aca54f29d95d30625bdee0789b4926a60916a65f6333cf050e23761e",
+      "source": {
+        "revision": "20b64b204b3a850585a3277d7e9fe68f56c461e7",
+        "path": "README.md",
+        "sha256": "2f075dad3c57856680cc1a95ccc5b18e4f08a5beca420e3d8dd9585877cb402d",
+        "authors": [
+          "Andrey A. Dobrynin"
+        ],
+        "locator": "Page 2, Corollary 2, additions from a tree",
+        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $k$, there is a finite connected simple graph with $k$ designated vertices. Removing all of them leaves a tree. Adding them back in any order keeps the graph connected and its Wiener index equal to that of the tree.",
+          "title": "Arbitrary-order vertex additions to a tree preserving the Wiener index",
+          "value": "Every intermediate graph is the graph induced by the tree and the vertices added so far."
+        },
+        "zh": {
+          "statement": "对每个正整数 $k$，存在有限连通简单图与其中指定的 $k$ 个顶点。全删后得到一棵树。按任意顺序加回这些顶点，每一步所得图都连通，且维纳指数与起始树相同。",
+          "title": "从树出发按任意顺序加点保持维纳指数",
+          "value": "每一步所得图由原树与已加回的顶点诱导。"
+        }
+      }
+    }
+  }
 }
