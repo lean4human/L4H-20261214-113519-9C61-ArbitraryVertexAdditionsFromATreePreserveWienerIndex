@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "k 等于一仍有可加入的顶点；取空加入子集时保留树本身",
+      "clause": "source-claim",
+      "conclusion": "加入任意子集后的图都连通且指数相同，包含任意长度 k 的前缀",
+      "definitions": "整图的诱导子图描述逐步加入。删尽指定集合得到树，逆序从该树出发",
+      "dependencies": "需 Mathlib 的诱导图、树和距离；证明使用第四页的删点构造和任意顺序",
+      "hypotheses": "原构造先取 K 至少为 k，删尽 K 后形成树，再选 k 个顶点作为加入对象",
+      "nonvacuity": "参数 t 等于一的两圈共同根例子删尽目标后得树，之前两次删除均可逆",
+      "quantifiers": "对每个正整数 k 要求有 k 个可逆加入的顶点并可任意选择加入次序",
+      "scope_and_credit": "第二页推论二所称加入是从树增加顶点。Lean 在最终子图中逆向实现该过程",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "80c4bb00db34fff8fed51941b35e4b79a0b332ae3aa2717a5f713037d1567dc9",
+  "repository": "lean4human/L4H-20261214-113519-9C61-ArbitraryVertexAdditionsFromATreePreserveWienerIndex",
+  "reviewer_operation": "site-review-1q8_yZ3caL5KBv7x2dvDAQQyOzIxB76EHkahp1y3zCs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "对每个正整数 k 要求有 k 个可逆加入的顶点并可任意选择加入次序。整图的诱导子图描述逐步加入。删尽指定集合得到树，逆序从该树出发。原构造先取 K 至少为 k，删尽 K 后形成树，再选 k 个顶点作为加入对象。加入任意子集后的图都连通且指数相同，包含任意长度 k 的前缀。k 等于一仍有可加入的顶点；取空加入子集时保留树本身。参数 t 等于一的两圈共同根例子删尽目标后得树，之前两次删除均可逆。需 Mathlib 的诱导图、树和距离；证明使用第四页的删点构造和任意顺序。第二页推论二所称加入是从树增加顶点。Lean 在最终子图中逆向实现该过程",
+  "source_digest": "2f075dad3c57856680cc1a95ccc5b18e4f08a5beca420e3d8dd9585877cb402d",
+  "target_id": "proposition"
+}
