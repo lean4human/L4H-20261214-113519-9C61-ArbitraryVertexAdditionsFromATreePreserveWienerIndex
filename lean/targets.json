@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "9aa738f3aca54f29d95d30625bdee0789b4926a60916a65f6333cf050e23761e",
-      "source": {
-        "revision": "20b64b204b3a850585a3277d7e9fe68f56c461e7",
-        "path": "README.md",
-        "sha256": "2f075dad3c57856680cc1a95ccc5b18e4f08a5beca420e3d8dd9585877cb402d",
-        "authors": [
-          "Andrey A. Dobrynin"
-        ],
-        "locator": "Page 2, Corollary 2, additions from a tree",
-        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $k$, there is a finite connected simple graph with $k$ designated vertices. Removing all of them leaves a tree. Adding them back in any order keeps the graph connected and its Wiener index equal to that of the tree.",
@@ -35,7 +23,43 @@
           "title": "从树出发按任意顺序加点保持维纳指数",
           "value": "每一步所得图由原树与已加回的顶点诱导。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The full deletion and the empty deletion are both included when the claim quantifies subsets. Positive size restrictions are indicated in the target.",
+        "correspondence": {
+          "conclusion": "For each positive integer $k$, there is a finite connected simple graph with $k$ designated vertices. Removing all of them leaves a tree. Adding them back in any order keeps the graph connected and its Wiener index equal to that of the tree.",
+          "correspondence": "Every intermediate graph is the graph induced by the tree and the vertices added so far.",
+          "definitions": "Graph distance uses the shortest walk length. The symmetric ordered-pair sum is twice the Wiener index. Finite vertex labels specify the graph or induced subgraph in the claim.",
+          "hypotheses": "All graphs are finite, simple and undirected. A deletion gives the induced graph on the remaining vertices. Distances are taken within the stated connected graph.",
+          "reviewer": "site-review-1q8_yZ3caL5KBv7x2dvDAQQyOzIxB76EHkahp1y3zCs",
+          "scope": "Page 2, Corollary 2, additions from a tree",
+          "source_statement": "adding"
+        },
+        "dependencies": "Mathlib finite simple graphs, graph distance, graph isomorphism, finite types and sums.",
+        "domains": "Finite simple graphs and integer or natural-number parameters.",
+        "evidence": {
+          "audit_sha256": "31800b81fd761f44fc48b7507d4fb6982b947dcd6ed14149ad33307b72e5dcec",
+          "owner_pull_request": 1,
+          "proposal_sha256": "80c4bb00db34fff8fed51941b35e4b79a0b332ae3aa2717a5f713037d1567dc9"
+        },
+        "nonvacuity": "The eleven-cycle gives a known instance of the deletion property. The smallest displayed constructed graph has forty-one vertices.",
+        "preparer": "site-publication-20b64b204b3a850585a3277d7e9fe68f56c461e7",
+        "reviewer": "site-review-1q8_yZ3caL5KBv7x2dvDAQQyOzIxB76EHkahp1y3zCs",
+        "source_sha256": "2f075dad3c57856680cc1a95ccc5b18e4f08a5beca420e3d8dd9585877cb402d",
+        "target_digest": "9aa738f3aca54f29d95d30625bdee0789b4926a60916a65f6333cf050e23761e"
+      },
+      "source": {
+        "authors": [
+          "Andrey A. Dobrynin"
+        ],
+        "locator": "Page 2, Corollary 2, additions from a tree",
+        "path": "README.md",
+        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+        "revision": "20b64b204b3a850585a3277d7e9fe68f56c461e7",
+        "sha256": "2f075dad3c57856680cc1a95ccc5b18e4f08a5beca420e3d8dd9585877cb402d"
+      },
+      "state": "ready",
+      "target_digest": "9aa738f3aca54f29d95d30625bdee0789b4926a60916a65f6333cf050e23761e"
     }
   }
 }

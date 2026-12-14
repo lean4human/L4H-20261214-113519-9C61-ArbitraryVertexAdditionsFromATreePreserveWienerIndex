@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "adding",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k →\n    ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (S : Finset (Fin n)),\n      G.Connected ∧ S.card = k ∧ (deleteVertices G S).IsTree ∧\n      ∀ erased : Finset (Fin n), erased ⊆ S →\n        (deleteVertices G erased).Connected ∧ doubledWiener (deleteVertices G erased) = doubledWiener G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-20b64b204b3a850585a3277d7e9fe68f56c461e7",
+  "reading": {
+    "en": {
+      "contribution": "Every intermediate graph is the graph induced by the tree and the vertices added so far.",
+      "credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+      "motivation": "Every intermediate graph is the graph induced by the tree and the vertices added so far.",
+      "statement": "For each positive integer $k$, there is a finite connected simple graph with $k$ designated vertices. Removing all of them leaves a tree. Adding them back in any order keeps the graph connected and its Wiener index equal to that of the tree.",
+      "title": "Arbitrary-order vertex additions to a tree preserving the Wiener index"
+    },
+    "zh": {
+      "contribution": "每一步所得图由原树与已加回的顶点诱导。",
+      "credit": "Andrey A. Dobrynin，关于逐步删除 Šoltés 顶点的研究，二〇二六年十二月 arXiv 首版。",
+      "motivation": "每一步所得图由原树与已加回的顶点诱导。",
+      "statement": "对每个正整数 $k$，存在有限连通简单图与其中指定的 $k$ 个顶点。全删后得到一棵树。按任意顺序加回这些顶点，每一步所得图都连通，且维纳指数与起始树相同。",
+      "title": "从树出发按任意顺序加点保持维纳指数"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-113519-9C61-ArbitraryVertexAdditionsFromATreePreserveWienerIndex",
+  "review_scope": {
+    "boundary_cases": "The full deletion and the empty deletion are both included when the claim quantifies subsets. Positive size restrictions are indicated in the target.",
+    "correspondence": {
+      "conclusion": "For each positive integer $k$, there is a finite connected simple graph with $k$ designated vertices. Removing all of them leaves a tree. Adding them back in any order keeps the graph connected and its Wiener index equal to that of the tree.",
+      "correspondence": "Every intermediate graph is the graph induced by the tree and the vertices added so far.",
+      "definitions": "Graph distance uses the shortest walk length. The symmetric ordered-pair sum is twice the Wiener index. Finite vertex labels specify the graph or induced subgraph in the claim.",
+      "hypotheses": "All graphs are finite, simple and undirected. A deletion gives the induced graph on the remaining vertices. Distances are taken within the stated connected graph.",
+      "reviewer": "site-review-1q8_yZ3caL5KBv7x2dvDAQQyOzIxB76EHkahp1y3zCs",
+      "scope": "Page 2, Corollary 2, additions from a tree",
+      "source_statement": "adding"
+    },
+    "dependencies": "Mathlib finite simple graphs, graph distance, graph isomorphism, finite types and sums.",
+    "domains": "Finite simple graphs and integer or natural-number parameters.",
+    "nonvacuity": "The eleven-cycle gives a known instance of the deletion property. The smallest displayed constructed graph has forty-one vertices.",
+    "preparer": "site-publication-20b64b204b3a850585a3277d7e9fe68f56c461e7",
+    "reviewer": "site-review-1q8_yZ3caL5KBv7x2dvDAQQyOzIxB76EHkahp1y3zCs",
+    "source_sha256": "2f075dad3c57856680cc1a95ccc5b18e4f08a5beca420e3d8dd9585877cb402d",
+    "target_digest": "9aa738f3aca54f29d95d30625bdee0789b4926a60916a65f6333cf050e23761e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrey A. Dobrynin"
+    ],
+    "locator": "Page 2, Corollary 2, additions from a tree",
+    "path": "README.md",
+    "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+    "revision": "20b64b204b3a850585a3277d7e9fe68f56c461e7",
+    "sha256": "2f075dad3c57856680cc1a95ccc5b18e4f08a5beca420e3d8dd9585877cb402d"
+  },
+  "source_digest": "2f075dad3c57856680cc1a95ccc5b18e4f08a5beca420e3d8dd9585877cb402d",
+  "sources": {
+    "README.md": {
+      "sha256": "2f075dad3c57856680cc1a95ccc5b18e4f08a5beca420e3d8dd9585877cb402d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\nopen scoped Sym2\n\ndef deleteVertices {n : ℕ} (G : SimpleGraph (Fin n)) (removed : Finset (Fin n)) :\n    SimpleGraph {v : Fin n // v ∉ removed} :=\n  G.induce {v | v ∉ removed}\n\nnoncomputable def doubledWiener {V : Type*} [Fintype V] (G : SimpleGraph V) : ℕ :=\n  ∑ v : V, ∑ w : V, G.dist v w\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k →\n    ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (S : Finset (Fin n)),\n      G.Connected ∧ S.card = k ∧ (deleteVertices G S).IsTree ∧\n      ∀ erased : Finset (Fin n), erased ⊆ S →\n        (deleteVertices G erased).Connected ∧ doubledWiener (deleteVertices G erased) = doubledWiener G\n",
+    "state": "preparing",
+    "target_digest": "9aa738f3aca54f29d95d30625bdee0789b4926a60916a65f6333cf050e23761e"
+  },
+  "target_id": "proposition"
+}
